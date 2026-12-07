@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Débora Cabral · Psicóloga · CRP 13/8083 · Online e em João Pessoa</title>
+<meta name="description" content="Débora Cabral, psicóloga com mais de 14 anos de clínica. Psicologia Corporal, atendimento individual e em grupo, online e em João Pessoa. Puxa a cadeira e vamos prosear.">
+<meta name="theme-color" content="#f1e3d0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cream:#f6ecde; --cream-2:#efdfc9; --paper:rgba(250,243,233,.86);
+  --ink:#3a2a22; --ink-soft:#6b5648;
+  --terra:#b4523a; --terra-dark:#8f3d29; --sage:#7c8c6b; --wood:#8b5e3c; --gold:#d9a35c;
+  --radius:30px;
+  --serif:'Fraunces',Georgia,serif; --sans:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* cena 3D fixa ao fundo */
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;
+  background:linear-gradient(180deg,#f3e4cf,#e5cfb1)}
+#grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;
+  background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(70,40,20,.22) 100%)}
+
+/* carregamento */
+#loader{position:fixed;inset:0;z-index:100;background:var(--cream);display:grid;place-items:center;text-align:center;
+  transition:opacity .9s ease,visibility .9s}
+#loader.off{opacity:0;visibility:hidden}
+#loader .door{width:84px;height:120px;border:3px solid var(--terra);border-radius:42px 42px 6px 6px;margin:0 auto 22px;position:relative;overflow:hidden}
+#loader .door::after{content:"";position:absolute;inset:0;background:var(--terra);transform-origin:left;animation:door 2.2s ease-in-out infinite}
+@keyframes door{0%{transform:scaleX(1)}60%,100%{transform:scaleX(.08)}}
+#loader p{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--ink-soft)}
+
+/* navegação */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1120px,calc(100% - 28px));
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:10px 12px 10px 22px;border-radius:999px;background:rgba(250,243,233,.8);backdrop-filter:blur(14px);
+  box-shadow:0 8px 30px rgba(90,50,25,.12)}
+.brand{font-family:var(--serif);font-weight:600;font-size:1.15rem;text-decoration:none;letter-spacing:-.01em}
+.brand span{font-weight:300;font-style:italic;color:var(--terra)}
+.nav ul{display:flex;gap:26px;list-style:none}
+.nav ul a{text-decoration:none;font-size:.95rem;font-weight:500;color:var(--ink-soft);transition:color .2s}
+.nav ul a:hover{color:var(--terra)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:600 1rem var(--sans);text-decoration:none;
+  padding:14px 26px;border-radius:999px;background:var(--terra);color:#fff7ee;transition:transform .25s,background .25s,box-shadow .25s;
+  box-shadow:0 10px 24px rgba(180,82,58,.32)}
+.btn:hover{background:var(--terra-dark);transform:translateY(-2px)}
+.btn.small{padding:10px 20px;font-size:.92rem;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(58,42,34,.35)}
+.btn.ghost:hover{background:rgba(255,255,255,.55);color:var(--ink)}
+
+/* seções (conteúdo flutua sobre a sala) */
+main{position:relative;z-index:5;pointer-events:none}
+.card,.hint{pointer-events:auto}
+#stage.hover{cursor:pointer}
+.scene{min-height:135vh;display:flex;align-items:center;padding:110px clamp(18px,6vw,90px)}
+.scene.hero{min-height:112vh;align-items:flex-start;padding-top:19vh}
+.scene.right{justify-content:flex-end}
+.scene.center{justify-content:center}
+.card{width:min(520px,100%);padding:clamp(26px,3.4vw,44px);border-radius:var(--radius);
+  background:var(--paper);backdrop-filter:blur(16px) saturate(1.1);box-shadow:0 24px 60px rgba(80,45,20,.2),inset 0 0 0 1px rgba(255,255,255,.55)}
+.card.wide{width:min(600px,100%)}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:16px}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,5.6vw,4.6rem)}
+h2{font-size:clamp(2rem,3.7vw,3rem);margin-bottom:18px}
+h1 em,h2 em{font-style:italic;font-weight:300;color:var(--terra)}
+.lead{font-size:1.12rem;color:var(--ink-soft);margin:20px 0 28px}
+.card p{margin-bottom:14px;color:var(--ink-soft)}
+.card p strong{color:var(--ink);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(58,42,34,.14)}
+.facts div b{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:600;color:var(--terra);line-height:1.1}
+.facts div span{font-size:.85rem;color:var(--ink-soft)}
+.hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:.7;text-align:center}
+.hint i{display:block;width:1.5px;height:38px;margin:8px auto 0;background:linear-gradient(var(--ink),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.portrait{width:150px;aspect-ratio:3/4;object-fit:cover;border-radius:90px 90px 18px 18px;float:right;margin:0 0 14px 20px;
+  box-shadow:0 14px 30px rgba(80,45,20,.28);shape-outside:margin-box}
+.quote{font-family:var(--serif);font-style:italic;font-size:1.35rem;line-height:1.35;color:var(--ink);
+  border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:20px 0}
+.cards3{display:grid;gap:12px;margin:22px 0 4px}
+.mini{display:flex;gap:14px;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.55)}
+.mini .ico{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--cream-2);font-size:1.3rem}
+.mini b{display:block;font-size:1rem;color:var(--ink)}
+.mini span{font-size:.9rem;color:var(--ink-soft);line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
+.chip{padding:8px 15px;border-radius:999px;background:rgba(124,140,107,.16);color:#4f5d42;font-size:.88rem;font-weight:600}
+button.chip{border:0;cursor:pointer;font-family:var(--sans);background:rgba(255,255,255,.65);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(58,42,34,.2);transition:all .2s}
+button.chip:hover{box-shadow:inset 0 0 0 1.5px var(--terra)}
+button.chip.on{background:var(--terra);color:#fff7ee;box-shadow:none}
+.post{margin:4px 0 20px;border-radius:22px;overflow:hidden;box-shadow:0 16px 36px rgba(80,45,20,.25);transform:rotate(-1.6deg);max-width:190px}
+.steps{list-style:none;counter-reset:s;margin:20px 0 24px}
+.steps li{counter-increment:s;display:flex;gap:14px;margin-bottom:12px;color:var(--ink-soft)}
+.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:600;background:var(--terra);color:#fff7ee}
+.steps li b{color:var(--ink)}
+.triage-title{font-weight:700;font-size:.95rem;margin:6px 0 12px;color:var(--ink)}
+.big{font-size:1.1rem;padding:18px 32px}
+footer{position:relative;z-index:5;text-align:center;padding:26px 20px 34px;font-size:.88rem;color:#fbeedd;background:linear-gradient(transparent,rgba(58,36,26,.78))}
+footer a{text-decoration:none;border-bottom:1px solid rgba(255,238,220,.4)}
+.wa-fab{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#2fa56a;
+  box-shadow:0 10px 26px rgba(30,100,60,.4);transition:transform .25s}
+.wa-fab:hover{transform:scale(1.08)}
+.wa-fab svg{width:30px;height:30px;fill:#fff}
+
+.reveal{opacity:0;transform:translateY(34px)}
+.noscript-bg{display:none}
+
+
+/* ---- fluidez e responsividade ---- */
+.card{width:clamp(300px,42vw,540px);max-width:100%}
+.card.wide{width:clamp(300px,50vw,620px)}
+img{height:auto}
+.portrait{width:clamp(104px,12vw,150px);aspect-ratio:auto;box-shadow:none;border-radius:0;float:right;margin:0 0 14px 20px;shape-outside:margin-box}
+.portrait img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:90px 90px 18px 18px;box-shadow:0 14px 30px rgba(80,45,20,.28)}
+.post{margin:0;max-width:none;width:100%;transform:rotate(-1.6deg)}
+.post img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;box-shadow:0 16px 36px rgba(80,45,20,.25)}
+.split{display:grid;grid-template-columns:minmax(120px,.8fr) 1.2fr;gap:20px;align-items:center}
+.timeline{list-style:none;position:relative;margin:6px 0 4px;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--terra),var(--gold))}
+.timeline li{position:relative;margin-bottom:14px}
+.timeline li::before{content:"";position:absolute;left:-26px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--cream);border:3px solid var(--terra)}
+.timeline b{display:block;font-family:var(--serif);font-size:1.1rem;color:var(--ink)}
+.timeline span{font-size:.93rem;color:var(--ink-soft);line-height:1.45;display:block}
+.faq{margin-top:18px;display:grid;gap:8px}
+.faq details{background:rgba(255,255,255,.55);border-radius:16px;padding:12px 16px}
+.faq summary{cursor:pointer;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--terra);font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"\2013"}
+.faq details p{margin:10px 0 2px;font-size:.95rem}
+.chip.lnk{text-decoration:none;background:rgba(180,82,58,.12);color:var(--terra-dark)}
+.chip.lnk:hover{background:var(--terra);color:#fff7ee}
+html{scroll-padding-top:90px}
+
+/* troca de cadeira */
+.chairs{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:55;display:flex;gap:6px;padding:6px;border-radius:999px;
+  background:rgba(250,243,233,.88);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(80,45,20,.22)}
+.chairs button{display:flex;align-items:center;gap:9px;border:0;cursor:pointer;font:600 .88rem var(--sans);color:var(--ink-soft);
+  padding:10px 16px;border-radius:999px;background:transparent;transition:all .35s}
+.chairs button i{width:14px;height:14px;border-radius:5px 5px 3px 3px;background:var(--terra);box-shadow:0 5px 0 -2px var(--terra)}
+.chairs button[data-chair=B] i{background:var(--sage);box-shadow:0 5px 0 -2px var(--sage)}
+.chairs button.on{background:var(--ink);color:#fff7ee}
+.chairs button:not(.on):hover{background:rgba(58,42,34,.08)}
+.chairs button span{white-space:nowrap}
+@media (max-width:420px){.chairs button{padding:9px 12px;font-size:.8rem;gap:7px}}
+@media (min-width:821px){.chairs{left:18px;bottom:20px;transform:none}}
+@media (max-width:820px){
+  .nav ul{display:none}
+  .scene,.scene.right,.scene.center{justify-content:center;align-items:flex-end;padding:90px 14px 84px;min-height:125vh}
+  .scene.hero{align-items:flex-end;padding-top:14vh;min-height:100vh;padding-bottom:70px}
+  .scene.hero .facts{display:none}
+  .scene.hero .lead{margin:14px 0 20px}
+  .hint{display:none}
+  .card,.card.wide{width:100%;padding:22px 20px}
+  h2{font-size:clamp(1.7rem,7vw,2.2rem)}
+  .split{grid-template-columns:1fr 1.4fr;gap:14px}
+  .wa-fab{bottom:76px;width:52px;height:52px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div id="loader"><div><div class="door"></div><p>Abrindo a porta do consultório…</p></div></div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#inicio">Débora <span>Cabral</span></a>
+  <ul>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#trajetoria">Trajetória</a></li>
+    <li><a href="#corpo">Psicologia Corporal</a></li>
+    <li><a href="#formatos">Atendimentos</a></li>
+    <li><a href="#grupos">Grupos</a></li>
+  </ul>
+  <a class="btn small wa" href="#" data-msg="Olá, Débora! Vim pelo seu site e gostaria de conversar com você.">Fale comigo</a>
+</header>
+
+<main>
+  <!-- 0 · recepção -->
+  <section class="scene hero" id="inicio" data-scene data-chair="-">
+    <div class="card wide reveal">
+      <span class="eyebrow">Psicóloga · CRP 13/8083</span>
+      <h1>Ocupar a vida <em>sem se abandonar.</em></h1>
+      <p class="lead">Puxa a cadeira… e vamos prosear.<br>Atendimento online e em João Pessoa.</p>
+      <div class="row">
+        <a class="btn wa" href="#" data-msg="Olá, Débora! Vim pelo seu site e gostaria de agendar uma conversa.">Quero conversar com a Débora</a>
+        <a class="btn ghost" href="#sobre">Entrar no consultório ↓</a>
+      </div>
+      <div class="facts">
+        <div><b>14+</b><span>anos de clínica</span></div>
+        <div><b>Individual</b><span>e em grupo</span></div>
+        <div><b>Online</b><span>e presencial</span></div>
+      </div>
+    </div>
+    <div class="hint">role para entrar<i></i></div>
+  </section>
+
+  <!-- 1 · a psicóloga (poltrona dela) -->
+  <section class="scene right" id="sobre" data-scene data-chair="A">
+    <div class="card reveal">
+      <span class="eyebrow">Seja bem-vinda</span>
+      <h2>Aqui, a gente começa <em>pelo seu ritmo.</em></h2>
+      <figure class="portrait"><img src="assets/images/post_2.jpg" alt="Débora Cabral, psicóloga, sorrindo diante de uma estante de livros" width="480" height="640"></figure>
+      <p>Tenho aprendido a viver com mais calma. A desfrutar dos dias. A me dar conforto. Às vezes isso inclui dizer “não”, revisar combinados e escutar com mais atenção os meus quereres.</p>
+      <p>Já são <strong>quase 15 anos de caminhada na psicologia</strong>, e esse espaço de escuta e expressão segue sendo, para mim, um exercício contínuo de presença.</p>
+      <div class="chips">
+        <span class="chip">Exercício ao ar livre</span><span class="chip">Leitura sem obrigação</span>
+        <span class="chip">Forró</span><span class="chip">Natureza</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · quem chega (a cadeira é puxada) -->
+  <section class="scene" id="chegar" data-scene data-chair="B">
+    <div class="card reveal">
+      <span class="eyebrow">Para quem chega</span>
+      <h2>Você pode chegar <em>do jeito que está.</em></h2>
+      <p>Esta cadeira é sua. Aqui o objetivo é que você consiga chegar mais perto de você mesma, no seu tempo.</p>
+      <div class="cards3">
+        <div class="mini"><div class="ico">👂</div><div><b>Escuta com presença</b><span>Atenção de verdade ao que você traz, sem pressa e sem pressão.</span></div></div>
+        <div class="mini"><div class="ico">🤍</div><div><b>Cuidado e responsabilidade</b><span>Um lugar sustentado com ética, respeito e compromisso.</span></div></div>
+        <div class="mini"><div class="ico">🌿</div><div><b>Calma e conforto</b><span>Um ambiente pensado para você se sentir acolhida.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · trajetória (poltrona dela) -->
+  <section class="scene right" id="trajetoria" data-scene data-chair="A">
+    <div class="card reveal">
+      <span class="eyebrow">Trajetória</span>
+      <h2>Do coletivo ao <em>corpo.</em></h2>
+      <ol class="timeline">
+        <li><b>Políticas públicas</b><span>Os primeiros caminhos na psicologia.</span></li>
+        <li><b>Trabalho com grupos</b><span>Aprender com a força da troca e do pertencimento.</span></li>
+        <li><b>O encontro com o corpo</b><span>“Foi quando encontrei o corpo que algo realmente fez sentido em mim.”</span></li>
+        <li><b>Psicologia Corporal</b><span>Aprofundamento contínuo, integrando o corpo à clínica de forma viva, sensível e consciente.</span></li>
+        <li><b>Hoje</b><span>Atendimento individual e em grupo, online e em João Pessoa.</span></li>
+      </ol>
+      <div class="facts" style="margin-top:20px">
+        <div><b>14+</b><span>anos de clínica</span></div>
+        <div><b>CRP</b><span>13/8083</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Psicologia Corporal (cadeira de quem chega) -->
+  <section class="scene" id="corpo" data-scene data-chair="B">
+    <div class="card reveal">
+      <span class="eyebrow">Psicologia Corporal</span>
+      <h2>Voltar a sentir <em>de verdade, no corpo.</em></h2>
+      <p class="quote">“Acredito que a liberdade começa quando a gente consegue sair do automático e voltar a sentir de verdade, no corpo.”</p>
+      <p>É esse o caminho que a Débora quer te ajudar a trilhar. O corpo entra na conversa como parte de quem você é, e não como um detalhe.</p>
+      <div class="chips"><span class="chip">Presença</span><span class="chip">Escuta</span><span class="chip">Corpo</span><span class="chip">Expressão</span></div>
+    </div>
+  </section>
+
+  <!-- 5 · formatos e dúvidas (poltrona dela) -->
+  <section class="scene right" id="formatos" data-scene data-chair="A">
+    <div class="card reveal">
+      <span class="eyebrow">Atendimentos</span>
+      <h2>Do jeito que <em>cabe na sua vida.</em></h2>
+      <div class="cards3">
+        <div class="mini"><div class="ico">🪑</div><div><b>Individual</b><span>Um espaço só seu, de escuta e presença.</span></div></div>
+        <div class="mini"><div class="ico">👥</div><div><b>Em grupo</b><span>Trocar com outras pessoas também transforma.</span></div></div>
+        <div class="mini"><div class="ico">💻</div><div><b>Online ou presencial</b><span>Online para onde você estiver, presencial em João Pessoa.</span></div></div>
+      </div>
+      <div class="faq">
+        <details><summary>Você atende online?</summary><p>Sim. O atendimento é online e também presencial, em João Pessoa.</p></details>
+        <details><summary>Existe atendimento em grupo?</summary><p>Sim. O grupo PertenSer tem inscrição por formulário, e você pode tirar dúvidas direto no WhatsApp.</p></details>
+        <details><summary>Como faço para começar?</summary><p>É só me chamar no WhatsApp. A gente conversa e combina o melhor formato.</p></details>
+        <details><summary>Qual é o registro profissional?</summary><p>Débora Cabral, psicóloga, CRP 13/8083.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · grupos (cadeira de quem chega) -->
+  <section class="scene" id="grupos" data-scene data-chair="B">
+    <div class="card reveal">
+      <span class="eyebrow">Em grupo</span>
+      <h2>Um lugar para <em>pertencer.</em></h2>
+      <div class="split">
+        <figure class="post"><img src="assets/images/post_1.jpg" alt="Postagem da Débora: você pode se importar com alguém e ainda assim dizer não. Uma coisa não anula a outra." width="512" height="640" loading="lazy"></figure>
+        <div>
+          <p>Nos últimos anos, a Débora tem se dedicado ao atendimento individual e <strong>em grupo</strong>, sustentando com cuidado e responsabilidade esse lugar de escuta e expressão.</p>
+          <div class="row">
+            <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdINStWdNihFA2yD5qBcqBYBVZoAscGxFwPBtSSGGrQ4OT2mA/viewform" target="_blank" rel="noopener">Inscrição · PertenSer</a>
+            <a class="btn ghost wa" href="#" data-msg="Olá, Débora! Gostaria de saber mais sobre o grupo PertenSer.">Tirar dúvidas</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · primeira conversa (poltrona dela, as duas cadeiras frente a frente) -->
+  <section class="scene right" id="conversa" data-scene data-chair="A">
+    <div class="card reveal">
+      <span class="eyebrow">Primeira conversa</span>
+      <h2>As duas cadeiras <em>já estão frente a frente.</em></h2>
+      <ol class="steps">
+        <li><div><b>Você me chama no WhatsApp.</b> Sem pressa e sem compromisso.</div></li>
+        <li><div><b>A gente combina o formato.</b> Online ou presencial em João Pessoa.</div></li>
+        <li><div><b>Você chega do jeito que está.</b> O resto a gente vai descobrindo juntas.</div></li>
+      </ol>
+      <div class="triage-title">O que você procura?</div>
+      <div class="chips" id="triage">
+        <button class="chip on" data-msg="Olá, Débora! Vim pelo seu site e gostaria de saber mais sobre atendimento individual.">Atendimento individual</button>
+        <button class="chip" data-msg="Olá, Débora! Vim pelo seu site e tenho interesse em atendimento online.">Online</button>
+        <button class="chip" data-msg="Olá, Débora! Vim pelo seu site e tenho interesse em atendimento presencial em João Pessoa.">Presencial em João Pessoa</button>
+        <button class="chip" data-msg="Olá, Débora! Vim pelo seu site e gostaria de saber mais sobre os grupos.">Grupos</button>
+        <button class="chip" data-msg="Olá, Débora! Vim pelo seu site e tenho uma dúvida.">Só uma dúvida</button>
+      </div>
+      <div class="row" style="margin-top:22px"><a class="btn wa" id="triageGo" href="#">Enviar no WhatsApp</a></div>
+    </div>
+  </section>
+
+  <!-- 8 · fechamento -->
+  <section class="scene center" id="contato" data-scene data-chair="-">
+    <div class="card wide reveal" style="text-align:center">
+      <span class="eyebrow">Fale comigo</span>
+      <h2>Puxa a cadeira… <em>e vamos prosear.</em></h2>
+      <p>O que me nutre nesse caminho é a esperança na mudança. Que o meu trabalho siga sendo ponte para você chegar mais perto de você mesma.</p>
+      <div class="row" style="justify-content:center;margin-top:22px">
+        <a class="btn big wa" href="#" data-msg="Olá, Débora! Vim pelo seu site e gostaria de agendar uma conversa.">Chamar no WhatsApp</a>
+        <a class="btn ghost" href="https://www.instagram.com/deboracabralpsi/" target="_blank" rel="noopener">@deboracabralpsi</a>
+      </div>
+      <div class="triage-title" style="margin-top:26px">Continue me acompanhando no Instagram</div>
+      <div class="chips" style="justify-content:center">
+        <a class="chip lnk" href="https://www.instagram.com/deboracabralpsi/" target="_blank" rel="noopener">Quem sou eu</a>
+        <a class="chip lnk" href="https://www.instagram.com/deboracabralpsi/" target="_blank" rel="noopener">Reflexões</a>
+        <a class="chip lnk" href="https://www.instagram.com/deboracabralpsi/" target="_blank" rel="noopener">Leituras</a>
+        <a class="chip lnk" href="https://www.instagram.com/deboracabralpsi/" target="_blank" rel="noopener">Livros</a>
+        <a class="chip lnk" href="https://www.instagram.com/deboracabralpsi/" target="_blank" rel="noopener">Formação</a>
+      </div>
+      <div class="chips" style="justify-content:center;margin-top:18px">
+        <span class="chip">CRP 13/8083</span><span class="chip">Online</span><span class="chip">João Pessoa</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="chairs" id="chairs" aria-label="Trocar de cadeira">
+  <button data-chair="A" class="on"><i></i><span>Poltrona da Débora</span></button>
+  <button data-chair="B"><i></i><span>Sua poltrona</span></button>
+</nav>
+
+<footer>© <span id="y"></span> Débora Cabral · Psicóloga · CRP 13/8083 · <a href="https://www.instagram.com/deboracabralpsi/" target="_blank" rel="noopener">Instagram</a> · <a href="https://bio.site/deboracabral" target="_blank" rel="noopener">bio.site/deboracabral</a></footer>
+
+<a class="wa-fab wa" href="#" data-msg="Olá, Débora! Vim pelo seu site." aria-label="Chamar no WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16.04 3C8.84 3 3 8.8 3 15.95c0 2.28.6 4.5 1.74 6.46L3 29l6.78-1.7a13.1 13.1 0 0 0 6.26 1.6C23.24 28.9 29 23.1 29 15.95 29 8.8 23.24 3 16.04 3zm0 23.7c-1.95 0-3.86-.52-5.52-1.5l-.4-.23-4.02 1 1.07-3.9-.26-.4a10.6 10.6 0 0 1-1.63-5.7c0-5.9 4.84-10.7 10.8-10.7 5.95 0 10.77 4.8 10.77 10.7 0 5.9-4.82 10.73-10.8 10.73zm5.9-8c-.32-.16-1.9-.94-2.2-1.04-.3-.1-.5-.16-.72.16-.22.32-.84 1.04-1.03 1.26-.2.2-.38.24-.7.08-.32-.16-1.36-.5-2.6-1.6-.95-.84-1.6-1.9-1.8-2.2-.18-.32-.02-.5.14-.66.15-.14.32-.38.48-.56.16-.2.2-.32.32-.54.1-.22.05-.4-.03-.56-.08-.16-.72-1.72-.98-2.36-.26-.62-.52-.54-.72-.55h-.6c-.2 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.66 0 1.57 1.14 3.08 1.3 3.3.16.2 2.24 3.4 5.4 4.76.76.33 1.35.52 1.8.67.76.24 1.45.2 2 .12.6-.1 1.9-.78 2.16-1.52.27-.74.27-1.37.2-1.5-.08-.13-.3-.2-.6-.36z"/></svg>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+} }
+</script>
+
+<script>
+/* WhatsApp real da Débora (bio.site/deboracabral) */
+const WA = '5583987705205';
+const wa = m => `https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+document.querySelectorAll('a.wa').forEach(a => a.href = wa(a.dataset.msg || 'Olá, Débora! Vim pelo seu site.'));
+document.getElementById('y').textContent = new Date().getFullYear();
+/* triagem */
+const tri = document.getElementById('triage'), go = document.getElementById('triageGo');
+const setTri = b => { tri.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); go.href = wa(b.dataset.msg); };
+tri.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTri(b); });
+setTri(tri.querySelector('.on'));
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+gsap.registerPlugin(ScrollTrigger);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loader = document.getElementById('loader');
+const hideLoader = () => loader.classList.add('off');
+setTimeout(hideLoader, 4500);
+
+/* ---------- renderer / cena ---------- */
+const canvas = document.getElementById('stage');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+} catch (e) { hideLoader(); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+
+const scene = new THREE.Scene();
+const BG = new THREE.Color(0xe9d6bb);
+scene.background = BG;
+scene.fog = new THREE.Fog(0xe9d6bb, 14, 30);
+
+const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
+
+/* ---------- utilidades de textura (desenhadas no canvas) ---------- */
+function canvasTex(w, h, draw, repeat) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat[0], repeat[1]); }
+  return t;
+}
+const rnd = (a, b) => a + Math.random() * (b - a);
+const seeded = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+
+const wallTex = canvasTex(512, 512, (g, w, h) => {
+  g.fillStyle = '#efe0cb'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${150 + seeded() * 60},${110 + seeded() * 50},${70 + seeded() * 40},${seeded() * .05})`; g.fillRect(seeded() * w, seeded() * h, 2, 2); }
+}, [3, 1.4]);
+
+const floorTex = canvasTex(1024, 1024, (g, w, h) => {
+  const n = 8, ph = h / n;
+  for (let r = 0; r < n; r++) {
+    let x = -seeded() * 300;
+    while (x < w) {
+      const len = 260 + seeded() * 260, tone = seeded();
+      g.fillStyle = `rgb(${176 + tone * 26 | 0},${126 + tone * 22 | 0},${84 + tone * 18 | 0})`;
+      g.fillRect(x, r * ph, len, ph);
+      for (let k = 0; k < 40; k++) { g.fillStyle = `rgba(90,52,28,${seeded() * .08})`; g.fillRect(x + seeded() * len, r * ph + seeded() * ph, 40 + seeded() * 90, 1.5); }
+      g.fillStyle = 'rgba(70,40,20,.5)'; g.fillRect(x, r * ph, 2, ph);
+      x += len;
+    }
+    g.fillStyle = 'rgba(70,40,20,.5)'; g.fillRect(0, r * ph, w, 2);
+  }
+}, [2.4, 3]);
+
+const rugTex = canvasTex(1024, 1024, (g, w, h) => {
+  g.fillStyle = '#e7d3b4'; g.fillRect(0, 0, w, h);
+  const rings = [['#c9684c', .98], ['#e7d3b4', .9], ['#b4523a', .82], ['#e7d3b4', .72], ['#8c9a78', .6], ['#e7d3b4', .5], ['#d9a35c', .36], ['#e7d3b4', .2]];
+  rings.forEach(([c, r]) => { g.fillStyle = c; g.beginPath(); g.arc(w / 2, h / 2, r * w / 2, 0, 7); g.fill(); });
+  for (let i = 0; i < 7000; i++) { g.fillStyle = `rgba(80,40,20,${seeded() * .1})`; g.fillRect(seeded() * w, seeded() * h, 2, 2); }
+});
+
+const softDot = (stops) => canvasTex(128, 128, (g, w, h) => {
+  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  stops.forEach(([o, c]) => gr.addColorStop(o, c));
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+});
+
+/* ---------- materiais ---------- */
+const M = (color, rough = .85, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, ...extra });
+const wood = M(0x8a5a38, .6), whiteWood = M(0xf4ebdc, .55), ceramic = M(0xf1e6d6, .4);
+
+function mesh(geo, mat, x = 0, y = 0, z = 0, parent) {
+  const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z);
+  m.castShadow = m.receiveShadow = true; if (parent) parent.add(m); return m;
+}
+
+/* ---------- sala: piso, paredes ---------- */
+const room = new THREE.Group(); scene.add(room);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(11, 15), new THREE.MeshStandardMaterial({ map: floorTex, roughness: .62 }));
+floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 3); floor.receiveShadow = true; room.add(floor);
+
+const wallMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: .95 });
+const back = new THREE.Mesh(new THREE.PlaneGeometry(11, 4.4), wallMat); back.position.set(0, 2.2, -4.5); back.receiveShadow = true; room.add(back);
+const left = new THREE.Mesh(new THREE.PlaneGeometry(15, 4.4), wallMat); left.rotation.y = Math.PI / 2; left.position.set(-5.5, 2.2, 3); left.receiveShadow = true; room.add(left);
+const right = left.clone(); right.rotation.y = -Math.PI / 2; right.position.x = 5.5; room.add(right);
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(11, 15), M(0xf3e8d6, 1)); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 4.4, 3); room.add(ceil);
+// rodapé
+[[0, -4.46, 11, .02, 0], [-5.46, 3, 15, 0, Math.PI / 2], [5.46, 3, 15, 0, Math.PI / 2]].forEach(([x, z, l, , r]) => {
+  const b = mesh(new THREE.BoxGeometry(l, .16, .05), whiteWood, x, .08, z, room); b.rotation.y = r;
+});
+
+/* ---------- tapete ---------- */
+const rug = new THREE.Mesh(new THREE.CircleGeometry(2.6, 64), new THREE.MeshStandardMaterial({ map: rugTex, roughness: 1 }));
+rug.rotation.x = -Math.PI / 2; rug.position.set(.1, .012, -.5); rug.receiveShadow = true; room.add(rug);
+
+/* ---------- poltrona ---------- */
+function makeChair(fabric, accent) {
+  const g = new THREE.Group();
+  const fab = M(fabric, .97), acc = M(accent, .95);
+  const rb = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 5, r);
+  mesh(rb(1.15, .32, 1, .12), fab, 0, .5, 0, g);
+  g.userData.seat = mesh(rb(.92, .2, .86, .1), fab, 0, .74, .06, g);
+  const back = mesh(rb(1.15, 1.02, .3, .14), fab, 0, 1.06, -.42, g); back.rotation.x = -.14;
+  mesh(rb(.24, .5, .98, .1), fab, -.57, .8, 0, g);
+  mesh(rb(.24, .5, .98, .1), fab, .57, .8, 0, g);
+  [[-.45, -.38], [.45, -.38], [-.45, .38], [.45, .38]].forEach(([x, z]) => mesh(new THREE.CylinderGeometry(.032, .05, .34, 12), wood, x, .17, z, g));
+  const p = mesh(rb(.44, .4, .15, .07), acc, .2, 1.0, -.18, g); p.rotation.set(-.25, .1, .25);
+  const blanketTop = mesh(rb(.34, .06, .9, .03), acc, -.57, 1.07, .05, g);
+  mesh(rb(.06, .5, .9, .03), acc, -.71, .83, .05, g);
+  return g;
+}
+const chairA = makeChair(0xc4694d, 0xe0b25f);   // da psicóloga (terracota)
+const chairB = makeChair(0x93a283, 0xf1e3c8);   // de quem chega (verde sálvia)
+scene.add(chairA, chairB);
+chairA.position.set(-1.45, 0, -.55); chairA.rotation.y = .8;
+
+/* ---------- mesa de apoio com chá ---------- */
+const table = new THREE.Group(); scene.add(table); table.position.set(.1, 0, -1.2);
+mesh(new THREE.CylinderGeometry(.36, .36, .045, 40), wood, 0, .6, 0, table);
+for (let i = 0; i < 3; i++) { const a = i * 2.094 + .5; const l = mesh(new THREE.CylinderGeometry(.018, .025, .6, 8), wood, Math.cos(a) * .22, .3, Math.sin(a) * .22, table); l.rotation.set(Math.sin(a) * .08, 0, -Math.cos(a) * .08); }
+const mug = mesh(new THREE.CylinderGeometry(.065, .055, .1, 24), ceramic, -.1, .68, .04, table);
+const handle = mesh(new THREE.TorusGeometry(.03, .009, 8, 16), ceramic, -.1 + .068, .68, .04, table);
+mesh(new THREE.CylinderGeometry(.055, .055, .004, 24), M(0x7a4a2a, .4), -.1, .725, .04, table);
+mesh(new RoundedBoxGeometry(.2, .1, .1, 3, .02), M(0xf8f1e6, .7), .13, .68, .05, table);                     // caixa de lenços
+mesh(new THREE.CylinderGeometry(.03, .04, .09, 16), M(0xb4523a, .5), .05, .67, -.14, table);                    // vasinho
+for (let i = 0; i < 3; i++) { const s = mesh(new THREE.CylinderGeometry(.003, .003, .22, 4), M(0xc6a46a), .05 + (i - 1) * .02, .81, -.14, table); s.rotation.z = (i - 1) * .2; mesh(new THREE.SphereGeometry(.018, 8, 8), M(0xd9b46e), .05 + (i - 1) * .06, .91, -.14, table); }
+
+// vapor do chá
+const steamTex = softDot([[0, 'rgba(255,255,255,.55)'], [1, 'rgba(255,255,255,0)']]);
+const steam = [];
+for (let i = 0; i < 7; i++) {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: steamTex, transparent: true, opacity: 0, depthWrite: false }));
+  s.userData.t = i / 7; table.add(s); steam.push(s);
+}
+
+/* ---------- estante com livros ---------- */
+const shelf = new THREE.Group(); scene.add(shelf); shelf.position.set(-3.2, 0, -4.28);
+mesh(new THREE.BoxGeometry(3.1, .8, .44), whiteWood, 0, .4, 0, shelf);
+mesh(new THREE.CylinderGeometry(.03, .03, .02, 8), M(0xb8a58a), -1.0, .81, .12, shelf).visible = false;
+[-1.55, 1.55].forEach(x => mesh(new THREE.BoxGeometry(.05, 3.4, .42), whiteWood, x, 1.7, 0, shelf));
+const shelfY = [.8, 1.55, 2.3, 3.05, 3.4];
+shelfY.forEach(y => mesh(new THREE.BoxGeometry(3.1, .045, .42), whiteWood, 0, y, 0, shelf));
+mesh(new THREE.BoxGeometry(3.1, 3.4, .02), M(0xe9dcc6, .9), 0, 1.7, -.2, shelf);
+const bookCols = [0x2c5d8a, 0x3d86b5, 0x2f7d74, 0xd98a3d, 0xc4452f, 0xe0b04a, 0x5f8d4e, 0x9a2f3a, 0x1f2a36, 0xf0e6d2, 0x6a4b8f, 0xe97b4a];
+const books = [];
+for (let r = 0; r < 4; r++) {
+  const y0 = shelfY[r] + .0225, hMax = shelfY[r + 1] - y0 - .06;
+  let x = -1.48;
+  while (x < 1.45) {
+    if (seeded() < .06 && r > 0) { x += .35; continue; }                 // espaço vazio
+    const w = .05 + seeded() * .08, h = Math.min(hMax, .26 + seeded() * .32);
+    if (x + w > 1.5) break;
+    books.push({ x: x + w / 2, y: y0 + h / 2, w, h, c: bookCols[seeded() * bookCols.length | 0], lean: seeded() < .05 ? .22 : 0 });
+    x += w + .004;
+  }
+}
+const bookMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: .8 }), books.length);
+const dm = new THREE.Object3D();
+books.forEach((b, i) => {
+  dm.position.set(b.x, b.y, .01); dm.scale.set(b.w, b.h, .3); dm.rotation.set(0, 0, b.lean); dm.updateMatrix();
+  bookMesh.setMatrixAt(i, dm.matrix); bookMesh.setColorAt(i, new THREE.Color(b.c));
+});
+bookMesh.castShadow = bookMesh.receiveShadow = true; shelf.add(bookMesh);
+// pilha horizontal + casinha decorativa (como na estante dela)
+[[.6, 2.3 + .0225, 0xc4452f], [.63, 2.3 + .0225 + .05, 0x2c5d8a], [.58, 2.3 + .0225 + .1, 0xe0b04a]].forEach(([x, y, c]) => mesh(new RoundedBoxGeometry(.5, .045, .3, 2, .01), M(c), x - 1.0, y, .02, shelf));
+mesh(new THREE.BoxGeometry(.14, .1, .12), M(0xd89a5a), .85, 1.6, .02, shelf);
+const roof = mesh(new THREE.ConeGeometry(.12, .09, 4), M(0xb4523a), .85, 1.69, .02, shelf); roof.rotation.y = Math.PI / 4;
+// vaso pequeno na estante
+mesh(new THREE.SphereGeometry(.09, 16, 16), M(0xc98f6a, .6), -1.2, 3.12 + .0, .05, shelf);
+
+/* ---------- janela ---------- */
+const win = new THREE.Group(); scene.add(win); win.position.set(2.7, 2.1, -4.47);
+const skyTex = canvasTex(420, 500, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#cfe3ee'); gr.addColorStop(.6, '#f7efdc'); gr.addColorStop(1, '#fff6e2');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(${70 + seeded() * 40},${130 + seeded() * 50},${70 + seeded() * 30},${.25 + seeded() * .3})`; g.beginPath(); g.ellipse(seeded() * w, h - seeded() * 90, 26 + seeded() * 28, 14 + seeded() * 14, seeded() * 3, 0, 7); g.fill(); }
+});
+const glass = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 2.5), new THREE.MeshBasicMaterial({ map: skyTex, toneMapped: false })); glass.position.z = .01; win.add(glass);
+const fr = (w, h, x, y) => mesh(new THREE.BoxGeometry(w, h, .1), whiteWood, x, y, .05, win);
+fr(2.3, .1, 0, 1.3); fr(2.3, .1, 0, -1.3); fr(.1, 2.7, -1.1, 0); fr(.1, 2.7, 1.1, 0); fr(.05, 2.5, 0, 0); fr(2.1, .05, 0, .2);
+mesh(new THREE.BoxGeometry(2.5, .07, .3), whiteWood, 0, -1.36, .15, win);
+// cortinas leves
+const curtains = [];
+[-1.55, 1.55].forEach(x => {
+  const geo = new THREE.PlaneGeometry(.75, 3.1, 18, 1);
+  const c = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xfaf1e1, roughness: 1, side: THREE.DoubleSide, transparent: true, opacity: .9 }));
+  c.position.set(x, .1, .22); c.castShadow = false; win.add(c);
+  c.userData.base = geo.attributes.position.array.slice(); c.userData.ph = x; curtains.push(c);
+});
+mesh(new THREE.CylinderGeometry(.025, .025, 3.9, 10), wood, 0, 1.62, .25, win).rotation.z = Math.PI / 2;
+
+/* luz do sol entrando pela janela, com a sombra das esquadrias */
+const winMask = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#fff';
+  const pw = w * .42, ph = h * .4;
+  [[.06, .06], [.52, .06], [.06, .52], [.52, .52]].forEach(([a, b]) => g.fillRect(a * w, b * h, pw, ph));
+});
+winMask.colorSpace = THREE.NoColorSpace;
+const sun = new THREE.SpotLight(0xffe3b8, 420, 18, .5, .6, 1.4);
+sun.position.set(2.8, 2.6, -4.2); sun.target.position.set(-.2, 0, .3);
+sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -.0004; sun.shadow.camera.near = .5; sun.shadow.camera.far = 14;
+sun.map = winMask;
+scene.add(sun, sun.target);
+
+/* ---------- planta grande ---------- */
+const plant = new THREE.Group(); scene.add(plant); plant.position.set(4.1, 0, -3.3);
+mesh(new THREE.CylinderGeometry(.38, .28, .6, 28), M(0xcf9f7a, .55), 0, .3, 0, plant);
+mesh(new THREE.CylinderGeometry(.34, .34, .03, 28), M(0x4a3223, 1), 0, .6, 0, plant);
+const leaves = [];
+const greens = [0x4f8a4e, 0x5f9a54, 0x3f7a45, 0x6aa65a, 0x36693d];
+for (let i = 0; i < 18; i++) {
+  const stem = new THREE.Group(); stem.position.y = .6;
+  const ang = i / 18 * Math.PI * 2 + seeded();
+  stem.rotation.set(0, ang, 0);
+  const tilt = new THREE.Group(); tilt.rotation.z = .25 + seeded() * .55; stem.add(tilt);
+  const L = .8 + seeded() * .9;
+  const s = mesh(new THREE.CylinderGeometry(.008, .014, L, 6), M(0x4a6b3c), 0, L / 2, 0, tilt);
+  const leaf = mesh(new THREE.SphereGeometry(1, 14, 10), M(greens[i % 5], .7), 0, L, 0, tilt);
+  leaf.scale.set(.2, .34 + seeded() * .1, .02); leaf.rotation.z = rnd(-.3, .3);
+  plant.add(stem); leaves.push({ tilt, ph: seeded() * 6, base: tilt.rotation.z });
+}
+
+/* ---------- abajur de chão ---------- */
+const lamp = new THREE.Group(); scene.add(lamp); lamp.position.set(-2.85, 0, -1.9);
+mesh(new THREE.CylinderGeometry(.22, .25, .04, 24), M(0x3a2a22, .5), 0, .02, 0, lamp);
+mesh(new THREE.CylinderGeometry(.018, .018, 1.55, 10), M(0xb08a4c, .35, { metalness: .6 }), 0, .8, 0, lamp);
+const shade = new THREE.Mesh(new THREE.CylinderGeometry(.24, .36, .42, 32, 1, true), new THREE.MeshStandardMaterial({ color: 0xffe2b0, emissive: 0xffbd6e, emissiveIntensity: 1.6, side: THREE.DoubleSide, roughness: 1 }));
+shade.position.y = 1.7; lamp.add(shade);
+const lampLight = new THREE.PointLight(0xffc27a, 14, 9, 1.6); lampLight.position.set(0, 1.62, 0); lamp.add(lampLight);
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: softDot([[0, 'rgba(255,205,130,.85)'], [.4, 'rgba(255,190,110,.25)'], [1, 'rgba(255,190,110,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+halo.scale.set(2.2, 2.2, 1); halo.position.y = 1.7; lamp.add(halo);
+
+/* ---------- gatinho dormindo no tapete ---------- */
+const cat = new THREE.Group(); cat.position.set(.75, .02, .55); cat.rotation.y = .7; scene.add(cat);
+const fur = M(0xd98b4a, 1), furW = M(0xf7ead6, 1);
+const catBody = mesh(new THREE.SphereGeometry(1, 20, 14), fur, 0, .17, 0, cat); catBody.scale.set(.3, .17, .21);
+const catHead = mesh(new THREE.SphereGeometry(.11, 16, 12), fur, .27, .13, .05, cat);
+mesh(new THREE.SphereGeometry(.05, 10, 8), furW, .34, .1, .06, cat);
+[-.05, .05].forEach(z => { const e = mesh(new THREE.ConeGeometry(.035, .07, 4), fur, .27, .23, .05 + z, cat); e.rotation.x = z * 5; });
+const tail = mesh(new THREE.TorusGeometry(.17, .03, 8, 20, 4.2), fur, -.05, .04, .02, cat); tail.rotation.x = Math.PI / 2; tail.rotation.z = 2.2;
+mesh(new THREE.SphereGeometry(.07, 10, 8), furW, .1, .08, -.16, cat);
+
+/* ---------- vela ---------- */
+const candle = new THREE.Group(); candle.position.set(.1 + .13, .625, -1.2 - .13); scene.add(candle);
+mesh(new THREE.CylinderGeometry(.025, .025, .08, 12), M(0xf6ecd8, .6), 0, .04, 0, candle);
+const flame = new THREE.Sprite(new THREE.SpriteMaterial({ map: softDot([[0, 'rgba(255,240,190,1)'], [.35, 'rgba(255,170,70,.7)'], [1, 'rgba(255,120,40,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+flame.scale.set(.1, .15, 1); flame.position.y = .12; candle.add(flame);
+const candleLight = new THREE.PointLight(0xffb76a, 1.6, 3, 1.8); candleLight.position.y = .15; candle.add(candleLight);
+
+/* ---------- quadros (fotos reais da conta) ---------- */
+const texLoader = new THREE.TextureLoader();
+function frame(src, w, h, x, y, rotZ = 0) {
+  const g = new THREE.Group(); g.position.set(x, y, -4.46); g.rotation.z = rotZ; scene.add(g);
+  mesh(new THREE.BoxGeometry(w + .1, h + .1, .05), wood, 0, 0, .025, g);
+  mesh(new THREE.BoxGeometry(w + .02, h + .02, .052), M(0xf8f0e2, .9), 0, 0, .027, g);
+  const pic = new THREE.Mesh(new THREE.PlaneGeometry(w - .08, h - .08), new THREE.MeshStandardMaterial({ color: 0xe8dcc8, roughness: .8 }));
+  pic.position.z = .056; g.add(pic);
+  texLoader.load(src, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; pic.material.map = t; pic.material.color.set(0xffffff); pic.material.needsUpdate = true; }, undefined, () => {});
+  return g;
+}
+frame('assets/images/post_2.jpg', .82, 1.1, -.55, 2.05, -.015);
+frame('assets/images/post_1.jpg', .66, .82, .55, 1.95, .02);
+
+/* ---------- poeira dourada flutuando no raio de sol ---------- */
+const N = 160, dpos = new Float32Array(N * 3), dseed = [];
+for (let i = 0; i < N; i++) { dpos.set([rnd(-2.5, 3.4), rnd(.2, 3.6), rnd(-4, 2)], i * 3); dseed.push([rnd(.2, .6), rnd(0, 6.28)]); }
+const dgeo = new THREE.BufferGeometry(); dgeo.setAttribute('position', new THREE.BufferAttribute(dpos, 3));
+const dust = new THREE.Points(dgeo, new THREE.PointsMaterial({ size: .05, map: softDot([[0, 'rgba(255,236,190,1)'], [1, 'rgba(255,236,190,0)']]), transparent: true, opacity: .8, depthWrite: false, blending: THREE.AdditiveBlending }));
+scene.add(dust);
+
+/* ---------- luzes de ambiente ---------- */
+const hemi = new THREE.HemisphereLight(0xfff1dc, 0x8a6a4c, 1.15); scene.add(hemi);
+const fill = new THREE.DirectionalLight(0xffe6c8, .8); fill.position.set(0, 5, 9); scene.add(fill);
+
+/* ---------- estado dirigido pelo scroll ---------- */
+const keys = [
+  { px: -1.2, py: 1.7, pz: 7.2, lx: -3.0, ly: 1.45, lz: -1.5, cx: -1.4 },  // recepção
+  { px: -.2, py: 1.5, pz: 3.5, lx: .6, ly: .95, lz: -.8, cx: -1.4 },       // sobre: poltrona dela
+  { px: .5, py: 1.4, pz: 3.1, lx: -.5, ly: .8, lz: -.8, cx: 1.6 },         // quem chega: a cadeira é puxada
+  { px: -3.0, py: 1.8, pz: 3.0, lx: .2, ly: 1.0, lz: -.8, cx: -1.4 },      // trajetória: poltrona dela, outro ângulo
+  { px: 3.2, py: 1.5, pz: 2.3, lx: .2, ly: 1.0, lz: -.8, cx: 1.6 },        // corpo: cadeira de quem chega
+  { px: -.6, py: 1.25, pz: 2.4, lx: .5, ly: .9, lz: -.7, cx: -1.4 },       // atendimentos: poltrona dela, de perto
+  { px: 2.0, py: 1.6, pz: 3.8, lx: .6, ly: 1.3, lz: -2, cx: 2.2 },        // grupos: cadeira + janela e planta
+  { px: 0, py: 1.5, pz: 4.4, lx: -.9, ly: .9, lz: -.8, cx: 0 },            // primeira conversa: frente a frente
+  { px: 0, py: 1.9, pz: 6.4, lx: 0, ly: 1.2, lz: -1.6, cx: 0 }             // fechamento
+];
+const cam = { ...keys[0] };
+const st = { slide: 0, mood: 0 };
+const sections = gsap.utils.toArray('[data-scene]');
+sections.forEach((sec, i) => {
+  if (!i) return;
+  gsap.fromTo(cam, { ...keys[i - 1] }, { ...keys[i], ease: 'power2.inOut', immediateRender: false,
+    scrollTrigger: { trigger: sec, start: 'top 96%', end: 'top 28%', scrub: reduce ? true : 1.2 } });
+});
+gsap.fromTo(st, { slide: 0 }, { slide: 1, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '#chegar', start: 'top 95%', end: 'top 35%', scrub: 1 } });
+gsap.to(st, { mood: 1, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: true } });
+
+// cartões surgem suavemente
+gsap.utils.toArray('.reveal').forEach(el => {
+  gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 82%', toggleActions: 'play none none reverse' } });
+});
+
+/* ---------- troca de cadeira (navegação) ---------- */
+const chairBtns = [...document.querySelectorAll('#chairs button')];
+const setChair = c => chairBtns.forEach(b => b.classList.toggle('on', b.dataset.chair === c));
+let currentIdx = 0;
+sections.forEach((sec, i) => {
+  ScrollTrigger.create({ trigger: sec, start: 'top 55%', end: 'bottom 45%', onToggle: self => {
+    if (self.isActive) { currentIdx = i; if (sec.dataset.chair !== '-') setChair(sec.dataset.chair); }
+  } });
+});
+chairBtns.forEach(b => b.addEventListener('click', () => {
+  const c = b.dataset.chair, n = sections.length;
+  for (let k = 1; k <= n; k++) { const sec = sections[(currentIdx + k) % n]; if (sec.dataset.chair === c) { sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); break; } }
+}));
+
+/* ---------- mouse: um leve olhar em volta ---------- */
+const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
+addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; });
+
+/* ---------- clique no abajur: acende e apaga ---------- */
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let lampK = 1, lampOn = true;
+function hitLamp(e) { ptr.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ptr, camera); return ray.intersectObject(lamp, true).length > 0; }
+canvas.addEventListener('pointerdown', e => { if (hitLamp(e)) lampOn = !lampOn; });
+addEventListener('pointermove', e => { if (e.target === canvas) canvas.classList.toggle('hover', hitLamp(e)); });
+const intro = { k: 0 };
+gsap.to(intro, { k: 1, duration: 3.2, delay: .4, ease: 'power3.out' });
+
+/* ---------- tamanho ---------- */
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.fov = w / h < .85 ? 58 : 42; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+/* ---------- loop ---------- */
+const colMorning = { bg: new THREE.Color(0xe9d6bb), sun: new THREE.Color(0xffe3b8), hemi: new THREE.Color(0xfff1dc) };
+const colEvening = { bg: new THREE.Color(0xd9b48a), sun: new THREE.Color(0xffb26b), hemi: new THREE.Color(0xffd9a8) };
+const A = new THREE.Vector3(), Lk = new THREE.Vector3(), curP = new THREE.Vector3(0, 2, 9), curL = new THREE.Vector3(0, 1, -1);
+const tmp = new THREE.Color();
+const timer = new THREE.Timer(); timer.connect(document);
+let started = false;
+
+renderer.setAnimationLoop(() => {
+  timer.update(); const t = timer.getElapsed(); const dt = Math.min(timer.getDelta(), .05);
+  const pull = camera.aspect < .85 ? 1.55 : 1;
+  const port = camera.aspect < .85, shiftX = port ? cam.cx - cam.lx : 0;
+  Lk.set(cam.lx + shiftX, cam.ly - (port ? .55 : 0), cam.lz);
+  A.set(cam.px + shiftX, cam.py, cam.pz).sub(Lk).multiplyScalar(pull).add(Lk);
+  mouse.sx += (mouse.x - mouse.sx) * .04; mouse.sy += (mouse.y - mouse.sy) * .04;
+  A.x += mouse.sx * .35; A.y -= mouse.sy * .15;
+  A.z += (1 - intro.k) * 3.2; A.y += (1 - intro.k) * .5;
+  const k = started ? 1 - Math.pow(.0005, dt) : 1;
+  curP.lerp(A, k); curL.lerp(Lk, k);
+  camera.position.copy(curP); camera.lookAt(curL);
+
+  // poltrona dela: respira e balança de leve
+  if (!reduce) {
+    chairA.userData.seat.scale.y = 1 + Math.sin(t * 1.3) * .035;
+    chairA.rotation.y = .8 + Math.sin(t * .6) * .012;
+  }
+  // a cadeira de quem chega é puxada até a conversa
+  const e = st.slide * st.slide * (3 - 2 * st.slide);
+  chairB.position.set(THREE.MathUtils.lerp(2.9, 1.65, e), 0, THREE.MathUtils.lerp(1.0, -.6, e));
+  chairB.rotation.y = THREE.MathUtils.lerp(-.2, -.8, e);
+  chairB.userData.seat.scale.y = 1 + Math.sin(t * 1.3 + 2) * .02 * e;
+
+  // luz: da manhã ao entardecer
+  const m = st.mood;
+  BG.copy(colMorning.bg).lerp(colEvening.bg, m); scene.fog.color.copy(BG);
+  sun.color.copy(colMorning.sun).lerp(colEvening.sun, m);
+  hemi.color.copy(colMorning.hemi).lerp(colEvening.hemi, m);
+  hemi.intensity = 1.15 - m * .35;
+  lampK += ((lampOn ? 1 : .08) - lampK) * .08;
+  const flick = (1 + Math.sin(t * 9) * .03 + Math.sin(t * 23) * .02) * lampK;
+  lampLight.intensity = (9 + m * 24) * flick; shade.material.emissiveIntensity = (1.2 + m * 1.4) * flick; halo.material.opacity = (.5 + m * .5) * lampK;
+  candleLight.intensity = 1.3 * (1 + Math.sin(t * 13) * .12 + Math.sin(t * 7.3) * .08);
+  flame.scale.set(.1 + Math.sin(t * 11) * .006, .15 + Math.sin(t * 9) * .012, 1);
+  renderer.toneMappingExposure = 1.02 - m * .1;
+
+  // gatinho respira
+  catBody.scale.y = .17 * (1 + Math.sin(t * 1.8) * .06); catHead.position.y = .13 + Math.sin(t * 1.8) * .004; tail.rotation.z = 2.2 + Math.sin(t * .7) * .08;
+  // vida: planta, cortinas, vapor, poeira
+  leaves.forEach((l, i) => { l.tilt.rotation.z = l.base + Math.sin(t * .8 + l.ph) * .035; });
+  curtains.forEach(c => {
+    const p = c.geometry.attributes.position, b = c.userData.base;
+    for (let i = 0; i < p.count; i++) { const x = b[i * 3], y = b[i * 3 + 1]; p.setZ(i, Math.sin(x * 14 + c.userData.ph) * .035 + Math.sin(t * .9 + y * .6 + c.userData.ph) * .03 * (1.6 - y / 3)); }
+    p.needsUpdate = true;
+  });
+  steam.forEach(s => {
+    s.userData.t = (s.userData.t + dt * .16) % 1; const u = s.userData.t;
+    s.position.set(-.1 + Math.sin(u * 7 + t) * .03, .74 + u * .4, .04 + Math.cos(u * 5) * .02);
+    s.scale.setScalar(.06 + u * .17); s.material.opacity = Math.sin(u * Math.PI) * .5;
+  });
+  const dp = dgeo.attributes.position;
+  for (let i = 0; i < N; i++) { const [sp, ph] = dseed[i]; dp.setY(i, dp.getY(i) + Math.sin(t * sp + ph) * .0008 + .0006); dp.setX(i, dp.getX(i) + Math.cos(t * sp * .7 + ph) * .0006); if (dp.getY(i) > 3.8) dp.setY(i, .2); }
+  dp.needsUpdate = true;
+
+  renderer.render(scene, camera);
+  if (!started) { started = true; hideLoader(); ScrollTrigger.refresh(); }
+});
+</script>
+</body>
+</html>
